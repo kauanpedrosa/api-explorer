@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="API Explorer: a client-side HTTP request workbench built with vanilla JavaScript and the Fetch API.">
+  <title>API Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⌘</span>
+      <div>
+        <strong>API Explorer</strong>
+        <small>HTTP REQUEST WORKBENCH</small>
+      </div>
+    </div>
+    <span class="status-pill">CLIENT-SIDE TOOL</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">DEVELOPER TOOL / 01</p>
+      <h1>Explore APIs.<br><span>Understand the response.</span></h1>
+      <p>Send HTTP requests to public endpoints and inspect status, duration and JSON payloads.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="request-panel">
+        <div class="panel-heading">
+          <h2>Request</h2>
+          <span>CONFIGURE ENDPOINT</span>
+        </div>
+
+        <form id="request-form">
+          <div class="request-line">
+            <select id="method" aria-label="HTTP method">
+              <option>GET</option>
+              <option>POST</option>
+              <option>PUT</option>
+              <option>PATCH</option>
+              <option>DELETE</option>
+            </select>
+            <input
+              id="url"
+              type="url"
+              required
+              value="https://jsonplaceholder.typicode.com/posts/1"
+              aria-label="Request URL"
+              autocomplete="off"
+              spellcheck="false">
+          </div>
+
+          <label for="headers">Headers <small>JSON object</small></label>
+          <textarea id="headers" rows="4" spellcheck="false">{
+  "Accept": "application/json"
+}</textarea>
+
+          <label for="body">
+            Request body
+            <small>JSON or plain text; used for POST, PUT and PATCH</small>
+          </label>
+          <textarea
+            id="body"
+            rows="6"
+            spellcheck="false"
+            placeholder='{"title":"hello"}'></textarea>
+
+          <button class="send" id="send-button" type="submit">
+            Send request <span aria-hidden="true">↗</span>
+          </button>
+          <p class="hint">
+            Requests are sent directly from your browser and time out after
+            30 seconds; some APIs may block cross-origin requests (CORS).
+          </p>
+        </form>
+      </div>
+
+      <div class="response-panel">
+        <div class="panel-heading">
+          <h2>Response</h2>
+          <span id="response-state" aria-live="polite">WAITING FOR REQUEST</span>
+        </div>
+
+        <div class="metrics">
+          <div>
+            <small>HTTP STATUS</small>
+            <strong id="http-status">—</strong>
+          </div>
+          <div>
+            <small>DURATION</small>
+            <strong id="duration">—</strong>
+          </div>
+          <div>
+            <small>SIZE</small>
+            <strong id="size">—</strong>
+          </div>
+        </div>
+
+        <div class="response-toolbar">
+          <span>RESPONSE BODY</span>
+          <button id="copy-button" type="button" disabled>Copy response</button>
+        </div>
+        <pre id="response-output" aria-live="polite"><code>Response data will appear here.</code></pre>
+        <p id="error-message" role="alert"></p>
+      </div>
+    </section>
+
+    <footer>
+      API Explorer
+      <span>Built with JavaScript Fetch API</span>
+    </footer>
+  </main>
+</body>
+</html>
