@@ -6,6 +6,8 @@ etapa de build.
 
 **Demo online:** https://kauanpedrosa.github.io/api-explorer/
 
+![Tela inicial do API Explorer](docs/screenshot.png)
+
 > A interface da página está em inglês; esta documentação está em português.
 
 ## Problema que resolve
